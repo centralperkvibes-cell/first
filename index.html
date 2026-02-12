@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mensaje nuevo</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:95%;
+    max-width:400px;
+    background:#ffffff;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    padding:20px;
+    text-align:center;
+}
+
+.profile-img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    object-position:center;
+    margin-bottom:15px;
+    border:3px solid #ff3b30;
+}
+
+.online{
+    color:green;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.message{
+    background:#e9e9eb;
+    padding:10px 14px;
+    border-radius:18px;
+    margin:8px 0;
+    text-align:left;
+    font-size:15px;
+    opacity:0;
+    transition:0.3s;
+}
+
+.typing{
+    font-size:14px;
+    color:#999;
+    text-align:left;
+    margin-top:5px;
+}
+
+.button{
+    display:none;
+    margin-top:20px;
+    background:#ff3b30;
+    color:#fff;
+    text-decoration:none;
+    padding:14px;
+    border-radius:30px;
+    font-weight:bold;
+    font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="images/girl.webp" class="profile-img" alt="Chica">
+
+<div class="online">● En línea ahora</div>
+
+<div id="chat"></div>
+<div id="typing" class="typing">escribiendo...</div>
+
+<a href="https://yandex.kz/" class="button" id="cta">
+Ver perfil ahora
+</a>
+
+</div>
+
+<script>
+
+const messages = [
+"Hola 😊",
+"¿Eres de Ciudad de México?",
+"Estoy a 3 km de ti 💕"
+];
+
+let index = 0;
+
+function showMessage(){
+    if(index < messages.length){
+        setTimeout(() => {
+            const msg = document.createElement("div");
+            msg.className = "message";
+            msg.innerText = messages[index];
+            document.getElementById("chat").appendChild(msg);
+            setTimeout(() => msg.style.opacity = "1", 50);
+            index++;
+            showMessage();
+        }, 1500);
+    } else {
+        document.getElementById("typing").style.display = "none";
+        document.getElementById("cta").style.display = "block";
+    }
+}
+
+showMessage();
+
+</script>
+
+</body>
+</html>
